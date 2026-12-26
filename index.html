@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Air Picture: tracking real aircraft with simulated radars</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081014;color:#d7e3e4;font:13px/1.45 system-ui,sans-serif;overflow:hidden}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+.p{position:fixed;background:#0c171ceb;border:1px solid #21363d;border-radius:6px;padding:12px 14px;overflow:auto}
+#left{top:12px;left:12px;width:272px;max-height:calc(100vh - 24px)}#right{top:12px;right:12px;width:292px;max-height:calc(100vh - 24px)}
+h1{font-size:17px;margin:0 0 4px}h2{font-size:13px;margin:14px 0 6px;color:#9fc3c4;font-weight:600}p{margin:0 0 8px}.dim{color:#8ea5a8}
+label.s{display:grid;grid-template-columns:1fr auto;margin:6px 0 0}label.s input{grid-column:1/3;width:100%;accent-color:#5fd1a5}
+label.c{display:flex;gap:7px;align-items:center;margin:3px 0}i{width:10px;height:10px;border-radius:50%;flex:none}
+button,select{background:#16282f;color:#d7e3e4;border:1px solid #2f4a52;border-radius:4px;padding:5px 9px;font:inherit;cursor:pointer}button:hover{background:#1f3841}.b{display:flex;flex-wrap:wrap;gap:6px}
+table{width:100%;border-collapse:collapse}td{padding:3px 0;border-bottom:1px solid #1a2b31}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.big{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}.g{color:#5fd1a5}.o{color:#e9a15b}
+canvas.ch{width:100%;height:64px;display:block}
+@media(max-width:800px){#left{width:auto;right:12px;max-height:30vh}#right{top:auto;bottom:12px;left:12px;width:auto;max-height:32vh}}
+</style></head><body><canvas id="view"></canvas>
+<section class="p" id="left"><h1>Air Picture</h1>
+<p>Real aircraft over San Francisco Bay. Three made-up radars scan them with noise, misses and false alarms, and a tracker works out who is where.</p>
+<p class="dim" id="src"></p>
+<h2>Try</h2><div class="b"><button data-p="normal">Normal</button><button data-p="storm">False alarm storm</button><button data-p="blind">Radars half blind</button><button data-p="one">Lose two radars</button></div>
+<h2>Radars</h2><div id="radars"></div>
+<label class="s"><span>Measurement noise</span><b id="noiseV"></b><input id="noise" type="range" min="0.2" max="4" step="0.1" value="1"></label>
+<label class="s"><span>Chance of detection</span><b id="detectV"></b><input id="detect" type="range" min="0.2" max="1" step="0.05" value="1"></label>
+<label class="s"><span>False alarms</span><b id="clutterV"></b><input id="clutter" type="range" min="0" max="25" step="1" value="1"></label>
+<label class="s"><span>Speed</span><b id="speedV"></b><input id="speed" type="range" min="1" max="10" step="1" value="2"></label>
+<h2>Tracker</h2><select id="filter"><option value="imm">Two filters: steady and turning</option><option value="cv">One filter</option></select>
+<h2>Show</h2>
+<label class="c"><input type="checkbox" id="sT" checked><i style="background:#fff"></i>Real position (hidden from the tracker)</label>
+<label class="c"><input type="checkbox" id="sM" checked><i style="background:#6fa8dc"></i>Radar reading <i style="background:#e9705b"></i>false alarm</label>
+<label class="c"><input type="checkbox" id="sK" checked><i style="background:#5fd1a5"></i>Track <i style="background:#e9a15b"></i>probably turning</label>
+<label class="c"><input type="checkbox" id="sC"><i style="border:1px solid #5fd1a5"></i>Uncertainty (99%)</label></section>
+<section class="p" id="right"><h2 style="margin-top:0">Average position error, last 30 s</h2>
+<div class="two"><div><div class="big g" id="eT">–</div>tracker</div><div><div class="big" id="eP" style="color:#6fa8dc">–</div>one radar reading</div></div>
+<canvas class="ch" id="chart"></canvas><table id="rows"></table>
+<h2>Selected track</h2><div id="sel" class="dim">Click a green marker.</div>
+<h2>Benchmark</h2><div id="bench" class="dim"></div></section>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script><script type="module" src="main.js"></script></body></html>

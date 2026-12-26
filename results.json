@@ -1,0 +1,97 @@
+{
+ "runs": 10,
+ "firstSeed": 1001,
+ "seconds": 295,
+ "results": {
+  "normal | one filter": {
+   "track": 329.08,
+   "plot": 467.64,
+   "speed": 18.04,
+   "nees": 2.67,
+   "held": 98.38,
+   "extra": 1.02,
+   "ospa": 486.94,
+   "switches": 0
+  },
+  "normal | two filters": {
+   "track": 318.57,
+   "plot": 467.64,
+   "speed": 16.66,
+   "nees": 2.76,
+   "held": 98.38,
+   "extra": 1.01,
+   "ospa": 479.64,
+   "switches": 0
+  },
+  "normal | two, greedy": {
+   "track": 323.3,
+   "plot": 467.64,
+   "speed": 16.88,
+   "nees": 2.77,
+   "held": 98.29,
+   "extra": 2.66,
+   "ospa": 614.38,
+   "switches": 0
+  },
+  "clutter x10 | one filter": {
+   "track": 334.59,
+   "plot": 467.94,
+   "speed": 18.12,
+   "nees": 2.72,
+   "held": 98.2,
+   "extra": 1.07,
+   "ospa": 501.01,
+   "switches": 0
+  },
+  "clutter x10 | two filters": {
+   "track": 316.01,
+   "plot": 467.94,
+   "speed": 16.35,
+   "nees": 2.84,
+   "held": 98.44,
+   "extra": 1.1,
+   "ospa": 489.97,
+   "switches": 0
+  },
+  "clutter x10 | two, greedy": {
+   "track": 327.19,
+   "plot": 467.94,
+   "speed": 16.72,
+   "nees": 2.91,
+   "held": 98.4,
+   "extra": 2.3,
+   "ospa": 591.04,
+   "switches": 0
+  },
+  "half detected | one filter": {
+   "track": 379.41,
+   "plot": 468.67,
+   "speed": 19.32,
+   "nees": 2.49,
+   "held": 79.54,
+   "extra": 0.66,
+   "ospa": 952.94,
+   "switches": 0
+  },
+  "half detected | two filters": {
+   "track": 366.09,
+   "plot": 468.67,
+   "speed": 18.07,
+   "nees": 2.51,
+   "held": 79.82,
+   "extra": 0.66,
+   "ospa": 942.56,
+   "switches": 0
+  },
+  "half detected | two, greedy": {
+   "track": 368.38,
+   "plot": 468.67,
+   "speed": 18.19,
+   "nees": 2.52,
+   "held": 79.63,
+   "extra": 0.69,
+   "ospa": 946.81,
+   "switches": 0
+  }
+ }
+}
